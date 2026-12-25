@@ -119,7 +119,7 @@ const Contact = () => {
             </p> */}
           </div>
 
-          <div className="aspect-[16/7] min-h-72 overflow-hidden bg-[#e5ddd2]">
+          <div className="aspect-16/7 min-h-72 overflow-hidden bg-[#e5ddd2] max-md:w-[calc(100vw-2rem)]">
             <iframe
               title="Google Maps preview of Epe, Lagos"
               src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3964.851902867175!2d4.095913074992032!3d6.413068993577794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMjQnNDcuMSJOIDTCsDA1JzU0LjYiRQ!5e0!3m2!1sen!2sng!4v1794833155553!5m2!1sen!2sng"

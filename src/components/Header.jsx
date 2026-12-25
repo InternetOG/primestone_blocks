@@ -104,11 +104,11 @@ const Header = () => {
                 <IoLogoInstagram />
               </a>
             </li>
-            <li>
+            {/* <li>
               <a className="no-underline" href="#">
                 <FaXTwitter />
               </a>
-            </li>
+            </li> */}
             <li>
               <a className="no-underline" href="#">
                 <FaTiktok />
