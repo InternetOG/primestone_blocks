@@ -1,6 +1,7 @@
 import React from "react";
 import { FaArrowRight, FaLocationDot, FaPhone } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
+import Enquiry from "../components/Enquiry";
 
 const contactDetails = [
   {
@@ -23,29 +24,7 @@ const contactDetails = [
   },
 ];
 
-const fieldClassName =
-  "mt-2 min-h-12 w-full border border-[#d9d0c5] bg-white px-4 py-3 text-sm text-[#030f27] outline-none transition placeholder:text-[#7b818a] focus:border-[#c97d5a] focus:ring-2 focus:ring-[#c97d5a]/20";
-
 const Contact = () => {
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const subject = `Block enquiry from ${formData.get("name")}`;
-    const message = [
-      `Name: ${formData.get("name")}`,
-      `Email: ${formData.get("email")}`,
-      `Phone: ${formData.get("phone") || "Not provided"}`,
-      `Block type: ${formData.get("blockType")}`,
-      `Quantity: ${formData.get("quantity") || "Not provided"}`,
-      `Delivery location: ${formData.get("location") || "Not provided"}`,
-      "",
-      "Project details:",
-      formData.get("message"),
-    ].join("\n");
-
-    window.location.href = `mailto:primestoneblocks@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-  };
 
   return (
     <div className="bg-[#f5f0e8]">
@@ -113,158 +92,8 @@ const Contact = () => {
             </div>
           </div>
         </aside>
-
-        <div className="bg-white p-5 shadow-lg shadow-[#030f27]/5 sm:p-8 lg:p-10">
-          <h2 className="font-[Montserrat] text-2xl font-bold text-[#030f27] sm:text-3xl">
-            Send a project enquiry
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-[#59616b]">
-            Share what you’re looking for and we’ll be better prepared to help.
-          </p>
-
-          <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="text-sm font-semibold text-[#030f27]"
-                >
-                  Your name <span className="text-[#a96548]">*</span>
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Name"
-                  className={fieldClassName}
-                  required
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="text-sm font-semibold text-[#030f27]"
-                >
-                  Email address <span className="text-[#a96548]">*</span>
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  className={fieldClassName}
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="contact-phone"
-                  className="text-sm font-semibold text-[#030f27]"
-                >
-                  Phone number
-                </label>
-                <input
-                  id="contact-phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  placeholder="(+234)"
-                  className={fieldClassName}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="contact-block-type"
-                  className="text-sm font-semibold text-[#030f27]"
-                >
-                  Block type <span className="text-[#a96548]">*</span>
-                </label>
-                <select
-                  id="contact-block-type"
-                  name="blockType"
-                  defaultValue=""
-                  className={fieldClassName}
-                  required
-                >
-                  <option value="" disabled>
-                    Select a block type
-                  </option>
-                  <option>6-inch blocks</option>
-                  <option>9-inch blocks</option>
-                  <option>Both / not sure yet</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="contact-quantity"
-                  className="text-sm font-semibold text-[#030f27]"
-                >
-                  Estimated quantity
-                </label>
-                <input
-                  id="contact-quantity"
-                  name="quantity"
-                  type="text"
-                  inputMode="numeric"
-                  placeholder="e.g. 500 blocks"
-                  className={fieldClassName}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="contact-location"
-                  className="text-sm font-semibold text-[#030f27]"
-                >
-                  Delivery location
-                </label>
-                <input
-                  id="contact-location"
-                  name="location"
-                  type="text"
-                  autoComplete="address-level2"
-                  placeholder="Area or site address"
-                  className={fieldClassName}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="contact-message"
-                className="text-sm font-semibold text-[#030f27]"
-              >
-                Tell us about your project{" "}
-                <span className="text-[#a96548]">*</span>
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows="4"
-                placeholder="What would you like help with?"
-                className={`${fieldClassName} resize-y`}
-                required
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#c97d5a] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#b76f4e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c97d5a]"
-            >
-              Send enquiry <FaArrowRight aria-hidden="true" />
-            </button>
-            <p className="text-xs leading-5 text-[#737983]">
-              Submitting opens your email app with your enquiry ready to send.
-            </p>
-          </form>
-        </div>
+        {/* Enquiry Form */}
+        <Enquiry FaArrowRight={FaArrowRight}/>
       </section>
 
       <section
@@ -293,7 +122,7 @@ const Contact = () => {
           <div className="aspect-[16/7] min-h-72 overflow-hidden bg-[#e5ddd2]">
             <iframe
               title="Google Maps preview of Epe, Lagos"
-              src="https://www.google.com/maps?q=Epe%2C+Lagos%2C+Nigeria&output=embed"
+              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3964.851902867175!2d4.095913074992032!3d6.413068993577794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMjQnNDcuMSJOIDTCsDA1JzU0LjYiRQ!5e0!3m2!1sen!2sng!4v1794833155553!5m2!1sen!2sng"
               className="h-full w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

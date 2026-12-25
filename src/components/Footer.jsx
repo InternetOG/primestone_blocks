@@ -1,13 +1,45 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { IoLogoInstagram } from "react-icons/io5";
 import { FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { FaFacebookF } from "react-icons/fa6";
 import { FaWhatsapp } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate} from "react-router";
 import { FaPhone } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { FaMobileAlt } from "react-icons/fa";
+import Subcribe from "./Subcribe";
+import { NavLink } from "react-router";
+
+const HOME_PATH = "/";  // Primestone homepage path
+const classNamee = "text-[#D5D5D5] transition hover:opacity-75";
+
+const RouteChangeHandler = ({ targetPath, className, children }) => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  console.log("Location changed to:", location);
+
+  const handleClick = (e) => {
+    e.preventDefault();
+    
+    if (location.pathname === HOME_PATH) {
+      const element = document.getElementById(targetPath);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+    navigate(HOME_PATH, { state: { scrollToId: targetPath } });
+  }
+
+  return (
+    <a href={`${HOME_PATH}#${targetPath}`} onClick={handleClick} className={className}>
+      {children}
+    </a>
+  );
+}
+
 
 const Footer = () => {
   return (
@@ -32,77 +64,24 @@ const Footer = () => {
 
           <div className="mt-8 grid grid-cols-4 max-smd:grid w-full gap-8 lg:mt-0">
             <div className="col-span-5 mb-2">
-              <div className="grid w-full justify-between gap-8 bg-white/4 p-6 shadow-xl shadow-black/20 md:flex">
-                <div className="">
-                  <p className="font-['Montserrat'] text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                    PRIMESTONE <span className="text-[#e87844]">BLOCKS</span>
-                  </p>
-                  <p className="mt-2 font-['Poppins'] text-sm text-[#e0e0da]">
-                    Building a solid future brick by brick
-                  </p>
-                </div>
-
-                <div className="bg-[#f5f0e8] p-6 text-[#030f27] shadow-xl shadow-black/20 sm:p-8">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a96548]">
-                    The PrimeStone newsletter
-                  </p>
-                  <h2 className="mt-2 font-['Montserrat'] text-2xl font-bold text-[#030f27] sm:text-3xl">
-                    Good things are building.
-                  </h2>
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-[#59616b]">
-                    Get occasional product news, practical building updates, and
-                    a closer look at what is happening at PrimeStone.
-                  </p>
-
-                  <form className="mt-5 w-full">
-                    <label htmlFor="UserEmail" className="sr-only">
-                      Email address
-                    </label>
-                    <div className="flex flex-col gap-3 sm:flex-row sm:gap-0 sm:border sm:border-[#030f27]/15 sm:bg-white sm:p-1.5">
-                      <input
-                        type="email"
-                        id="UserEmail"
-                        placeholder="Enter your email address"
-                        autoComplete="email"
-                        className="min-h-12 w-full border border-[#030f27]/20 bg-white px-4 text-sm text-[#030f27] placeholder:text-[#59616b]/70 focus:border-[#e87844] focus:outline-none sm:border-0 sm:bg-transparent"
-                      />
-                      <button
-                        type="submit"
-                        className="inline-flex min-h-12 shrink-0 items-center justify-center bg-[#e87844] px-6 text-sm font-bold text-white transition-colors hover:bg-[#c96537] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e87844]"
-                      >
-                        Subscribe{" "}
-                        <span className="ml-3" aria-hidden="true">
-                          &rarr;
-                        </span>
-                      </button>
-                    </div>
-                  </form>
-                </div>
-              </div>
+              {/* Newsletter goes here...*/}
+              <Subcribe />  
             </div>
 
             <div className=" max-smd:col-span-2 w-full">
               <p className="font-medium text-white">Products</p>
 
               <ul className="mt-6 space-y-4 text-sm">
-                <li>
-                  <a
-                    href="#products"
-                    className="text-[#D5D5D5] transition hover:opacity-75"
-                  >
-                    {" "}
-                    6 Inch Block{" "}
-                  </a>
+                <li >
+                  <RouteChangeHandler targetPath="products" className={classNamee}> 
+                    6 inch block
+                  </RouteChangeHandler>
                 </li>
-
                 <li>
-                  <a
-                    href="#products"
-                    className="text-[#D5D5D5] transition hover:opacity-75"
-                  >
+                  <RouteChangeHandler targetPath="products" className={classNamee}> 
                     {" "}
                     9 Inch Block{" "}
-                  </a>
+                  </RouteChangeHandler>
                 </li>
               </ul>
             </div>
@@ -112,22 +91,22 @@ const Footer = () => {
 
               <ul className="mt-6 space-y-4 text-sm">
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    to="/about"
                     className="text-[#D5D5D5] transition hover:opacity-75"
                   >
                     {" "}
                     About{" "}
-                  </a>
+                  </Link>
                 </li>
 
                 <li>
                   <Link
-                    to="/#meet-the-team"
+                    to="/contact"
                     className="text-[#D5D5D5] transition hover:opacity-75"
                   >
                     {" "}
-                    Meet the Team{" "}
+                    Contact us{" "}
                   </Link>
                 </li>
               </ul>
@@ -175,23 +154,23 @@ const Footer = () => {
 
               <ul className="mt-6 space-y-4 text-sm">
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    to="/returns-policy"
                     className="text-[#D5D5D5] transition hover:opacity-75"
                   >
                     {" "}
                     Returns Policy{" "}
-                  </a>
+                  </Link>
                 </li>
 
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    to="/refund-policy"
                     className="text-[#D5D5D5] transition hover:opacity-75"
                   >
                     {" "}
                     Refund Policy{" "}
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -240,23 +219,16 @@ const Footer = () => {
 
             <ul className="mt-8 flex flex-wrap justify-start gap-4 text-xs sm:mt-0 lg:justify-end">
               <li>
-                <a href="#" className="text-white transition hover:opacity-75">
+                <Link to="/terms-and-conditions" className="text-white transition hover:opacity-75">
                   Terms & Conditions
-                </a>
+                </Link>
               </li>
 
               <li>
-                <a href="#" className="text-white transition hover:opacity-75">
+                <Link to="/privacy-policy" className="text-white transition hover:opacity-75">
                   {" "}
                   Privacy Policy{" "}
-                </a>
-              </li>
-
-              <li>
-                <a href="#" className="text-white transition hover:opacity-75">
-                  {" "}
-                  Cookies{" "}
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

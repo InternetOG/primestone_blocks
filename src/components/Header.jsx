@@ -20,7 +20,7 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-[#FD5D14] text-fluid-md max-smd:text-fluid-sm text-white font-medium">
+    <header className="sticky top-0 z-50 bg-[#FD5D14] text-fluid-md max-smd:text-fluid-sm text-white font-medium">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex justify-between items-center  py-4">
         <button
           type="button"
@@ -72,11 +72,11 @@ const Header = () => {
                   Home
                 </NavLink>
               </li>
-              <li>
+              {/* <li>
                 <a className="products no-underline" to="ourblocks" href="#products">
                   Our Blocks
                 </a>
-              </li>
+              </li> */}
               <li>
                 <NavLink className="no-underline" to="about">
                   About
